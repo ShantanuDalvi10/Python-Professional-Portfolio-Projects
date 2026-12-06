@@ -1,5 +1,4 @@
 import requests
-from requests import RequestException
 from pdf_reader import extract_text
 import os
 from dotenv import load_dotenv
