@@ -19,10 +19,8 @@ headers = {
 }
 
 
-print("Sending request...")
+
 response = requests.get(url=URl,headers=headers,timeout=30)
-print("Request completed!")
-print(response.status_code)
 data = response.json()
 players = data["resultSets"][0]["rowSet"]
 
@@ -40,7 +38,7 @@ for player in players:
 print(len(player_stats))
 print(player_stats[0])
 
-with open("Player_Stats.cdv","w",encoding="utf-8") as file:
+with open("Player_Stats.csv","w",encoding="utf-8") as file:
     writer = csv.DictWriter(file,fieldnames=player_stats[0].keys())
     writer.writeheader()
     writer.writerows(player_stats)
