@@ -1,5 +1,4 @@
-from turtle import Screen, TNavigator, TPen
-
+from turtle import Screen
 from scoreboard import Scoreboard
 from brick import Brick
 from paddle import Paddle
@@ -23,7 +22,6 @@ for row in range(5):
     for column in range(10):
         x = -330 + column * 73
         y = 230 - row * 30
-
         brick = Brick(x,y,colors[row])
         bricks.append(brick)
 
@@ -37,19 +35,18 @@ while game_is_on:
     screen.update()
     ball.move()
 
-    # Ball bounces after hitting side walls
+    # Below part is for when ball hits the side walls of the game the ball will bounce
     if ball.xcor() > 380 or ball.xcor() < -380:
         ball.bounce_x()
-
-    # Ball bounces after hitting top wall
+    # Below is for when ball hits top wall it will get bounce
     if ball.ycor() > 280:
         ball.bounce_y()
 
-    # Ball bounces after hitting paddle
+    # Ball will get bounce in y direction when it hits paddle
     if ball.distance(paddle) < 50 and ball.ycor() < -235:
         ball.bounce_y()
 
-    # If ball falls below paddle
+    # below part is for when ball falls below the papddle then we lose one life
     if ball.ycor() < -330:
         scoreboard.lose_life()
 
@@ -60,14 +57,11 @@ while game_is_on:
             ball.reset_position()
             time.sleep(0.5)
 
-
-    # Destroys brick after ball collides with it
+    # below part is used to destroy brick after ball collides with it
     for brick in bricks[:]:
         if(
-            ball.xcor() > brick.xcor() - 35
-            and ball.xcor() < brick.xcor() + 35
-            and ball.ycor() > brick.ycor() - 18
-            and ball.ycor() < brick.ycor() + 18
+            ball.xcor() > brick.xcor() - 35 and ball.xcor() < brick.xcor() + 35
+            and ball.ycor() > brick.ycor() - 18and ball.ycor() < brick.ycor() + 18
         ):
             brick.hideturtle()
             bricks.remove(brick)
