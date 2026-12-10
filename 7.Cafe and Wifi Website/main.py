@@ -55,7 +55,7 @@ def add_cafe():
     return render_template("add.html")
 
 
-@app.route("/delete/<int:cafe_id>",methods=["GET","POST"])
+@app.route("/delete/<int:cafe_id>",methods=["POST"])
 def delete_cafe(cafe_id):
     conn = get_db_connection()
     conn.execute("DELETE FROM cafe WHERE id=?",(cafe_id,))
