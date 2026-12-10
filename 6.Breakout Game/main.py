@@ -59,9 +59,9 @@ while game_is_on:
 
     # below part is used to destroy brick after ball collides with it
     for brick in bricks[:]:
-        if(
+        if (
             ball.xcor() > brick.xcor() - 35 and ball.xcor() < brick.xcor() + 35
-            and ball.ycor() > brick.ycor() - 18and ball.ycor() < brick.ycor() + 18
+            and ball.ycor() > brick.ycor() - 18 and ball.ycor() < brick.ycor() + 18
         ):
             brick.hideturtle()
             bricks.remove(brick)
