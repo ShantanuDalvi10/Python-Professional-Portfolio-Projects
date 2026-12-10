@@ -44,7 +44,7 @@ def play_game():
         try:
             position = int(input(f"for {current_player}, Enter the number of position : "))
 
-            if position < 1 and position > 9:
+            if position < 1 or position > 9:
                 print("Enter the number between 0 and 9.")
                 continue
 
