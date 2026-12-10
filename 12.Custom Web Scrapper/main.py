@@ -19,10 +19,29 @@ headers = {
 }
 
 
+try:
+    response = requests.get(url=URl,headers=headers,timeout=30)
+    response.raise_for_status()
+    data = response.json()
+except requests.exceptions.RequestException as e:
+    print("Request Failed",e)
+    exit()
 
-response = requests.get(url=URl,headers=headers,timeout=30)
-data = response.json()
-players = data["resultSets"][0]["rowSet"]
+
+result_sets = data.get("resultSets")
+if not result_sets:
+    print("Invalid response: resultSets is missing or empty.")
+    exit()
+first_result = result_sets[0]
+if not first_result:
+    print("Invalid response: first result set is not a dictionary.")
+    exit()
+players = first_result.get("rowSet")
+if not players:
+    print("No player data found or invalid response structure.")
+    exit()
+
+
 
 player_stats = []
 for player in players:
@@ -35,6 +54,11 @@ for player in players:
         "points":player[30]
     }
     player_stats.append(player_data)
+
+if not player_stats:
+    print("No data into player stats.")
+    exit()
+
 print(len(player_stats))
 print(player_stats[0])
 
