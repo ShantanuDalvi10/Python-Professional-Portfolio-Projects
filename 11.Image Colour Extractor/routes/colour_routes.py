@@ -1,4 +1,4 @@
-from flask import render_template,redirect,url_for,request,Blueprint
+from flask import render_template,redirect,url_for,request,Blueprint,flash
 from PIL import Image,UnidentifiedImageError
 from services.color_service import extract_top_colors
 
@@ -10,22 +10,22 @@ def home():
     if request.method == "POST":
         image = request.files.get("image")
         if image is None:
-            print("Upload the image.")
+            flash("Upload the image.","error")
             return redirect(url_for("color.home"))
         if image.filename == "":
-            print("Enter the filename.")
+            flash("Enter the filename.","error")
             return redirect(url_for("color.home"))
         elif not image.filename.lower().endswith((".jpg",".png",".jpeg")):
-            print("upload valid file.")
+            flash("upload valid file.","error")
             return redirect(url_for("color.home"))
         try:
             img = Image.open(image)
             img.verify()
         except UnidentifiedImageError:
-             print("Invalid file type.")
+             flash("Invalid file type.","error")
              return redirect(url_for("color.home"))
         except OSError:
-            print("OSError is occurring.")
+            flash("OSError is occurring.","error")
             return redirect(url_for("color.home"))
         image.seek(0)
         image = Image.open(image)
@@ -33,6 +33,7 @@ def home():
             colors = extract_top_colors(image=image)
         except Exception as e:
             print("Problem in extracting colors",e)
+            flash("Unable to extract colour","error")
             return redirect(url_for("color.home"))
 
     return render_template("index.html",colors=colors)
