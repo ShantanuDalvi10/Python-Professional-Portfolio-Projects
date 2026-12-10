@@ -52,7 +52,7 @@ APP_PASSWORD = os.environ.get("APP_PASSWORD")
 
 with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
     server.login("shantanudalvi1010@gmail.com",APP_PASSWORD)
-    server.send_message(msg,from_addr="shantanudalvi1010@gmail.com",to_addrs="shantanudalvi10102gmail.com")
+    server.send_message(msg,from_addr="shantanudalvi1010@gmail.com",to_addrs="shantanudalvi1010@gmail.com")
 
 print("Email sent")
 driver.quit()
