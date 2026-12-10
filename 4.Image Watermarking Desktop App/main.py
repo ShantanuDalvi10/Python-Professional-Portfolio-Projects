@@ -30,6 +30,8 @@ def add_watermark():
     global w_preview_image
     if image is None:
         status_label.config(text="Please Enter the Image.")
+        return
+
 
     Draw = ImageDraw.Draw(image)
 
@@ -53,6 +55,7 @@ def add_watermark():
 def save_image():
     if image is None:
         status_label.config(text="please enter the image")
+        return
 
     save_path = filedialog.asksaveasfilename(
         defaultextension=".png",
